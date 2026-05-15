@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom Farm — Private Riverside Retreat, Karjat</title>
+    <meta name="description" content="Elevated private 2BHK riverside villa on 1.5 acres in Karjat. Private pool, mountain views, and bespoke caretaker service.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            900: '#0E1710',
+                            800: '#152B1E',
+                            700: '#1E3D2A',
+                            600: '#2A5038',
+                        },
+                        gold: {
+                            DEFAULT: '#A67C45',
+                            light: '#C9A87A',
+                            dark: '#8B6538',
+                        },
+                        ivory: '#F4EDE2',
+                        cream: '#FDFBF7', // Light Cream
+                        sage: '#6B8F78',
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Jost', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .text-balance { text-wrap: balance; }
+
+        .line-draw::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .line-draw:hover::after { width: 100%; }
+
+        .image-reveal-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-reveal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #152B1E;
+            z-index: 10;
+        }
+
+        /* Smooth Scroll Config */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        /* Botanical floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+
+        /* Custom Selection */
+        ::selection { background: #A67C45; color: #fff; }
+    </style>
+</head>
+<body class="bg-ivory text-forest-900 font-sans selection:bg-gold selection:text-white">
+
+    <!-- Progress Bar -->
+    <div id="progress" class="fixed top-0 left-0 h-1 bg-gold z-[1001] w-0"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] transition-all duration-500 px-6 py-8 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="group">
+                <div class="font-serif text-2xl md:text-3xl text-ivory tracking-tight leading-none group-hover:text-gold transition-colors duration-500">
+                    Shalom Farm
+                </div>
+                <div class="text-[10px] uppercase tracking-[0.3em] text-gold/80 font-light mt-1">Karjat • Private Retreat</div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.2em] text-ivory/70">
+                <a href="#about" class="line-draw relative py-1 hover:text-ivory transition-colors">The Farm</a>
+                <a href="#amenities" class="line-draw relative py-1 hover:text-ivory transition-colors">Amenities</a>
+                <a href="#gallery" class="line-draw relative py-1 hover:text-ivory transition-colors">Gallery</a>
+                <a href="#location" class="line-draw relative py-1 hover:text-ivory transition-colors">Location</a>
+                <a href="#book" class="bg-gold hover:bg-gold-dark text-ivory px-6 py-3 rounded-sm transition-all duration-300 transform hover:-translate-y-0.5">Book Stay</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none">
+                <span class="w-6 h-px bg-ivory"></span>
+                <span class="w-6 h-px bg-ivory"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-forest-900 z-[999] translate-x-full transition-transform duration-700 flex flex-col items-center justify-center gap-8 px-12 text-center">
+        <a href="#about" class="font-serif text-4xl text-ivory">The Farm</a>
+        <a href="#amenities" class="font-serif text-4xl text-ivory">Amenities</a>
+        <a href="#gallery" class="font-serif text-4xl text-ivory">Gallery</a>
+        <a href="#location" class="font-serif text-4xl text-ivory">Location</a>
+        <a href="#book" class="font-serif text-4xl text-gold mt-4">Book Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-forest-900">
+        <div id="hero-bg" class="absolute inset-0 scale-110 opacity-60">
+            <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1373840206509690159/original/2287254f-3793-43e6-a666-2ccce21b456e.jpeg"
+                 class="w-full h-full object-cover" alt="Hero Background">
+        </div>
+
+        <!-- Animated Botanical Overlay -->
+        <div class="absolute right-[-5%] top-1/4 w-1/3 opacity-10 pointer-events-none floating hidden lg:block">
+            <svg viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M150 480 C150 480 80 380 60 280 C40 180 100 100 150 20" stroke="white" stroke-width="1"/>
+                <path d="M150 350 C150 350 80 320 40 280" stroke="white" stroke-width="1"/>
+                <path d="M150 300 C150 300 220 270 250 230" stroke="white" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+            <span id="hero-eyebrow" class="block text-gold text-[10px] md:text-xs uppercase tracking-[0.6em] mb-6 opacity-0 translate-y-10 font-bold">Kharavandi • Karjat • Maharashtra</span>
+            <h1 id="hero-title" class="font-serif text-6xl md:text-[120px] text-ivory leading-[0.9] tracking-tighter opacity-0 translate-y-10">
+                Where Peace <br> <span class="italic text-gold-light">Found Its Name</span>
+            </h1>
+            <p id="hero-desc" class="text-ivory/60 text-sm md:text-lg font-light tracking-widest uppercase mt-8 opacity-0 translate-y-10">
+                Private Riverside Villa • 1.5 Acres • 12 Guests
+            </p>
+            <div id="hero-ctas" class="flex flex-col md:flex-row items-center justify-center gap-6 mt-12 opacity-0 translate-y-10">
+                <!-- Primary WhatsApp CTA -->
+                <a href="https://wa.me/919004481598" target="_blank" class="group flex items-center justify-center gap-4 bg-whatsapp text-white w-full md:w-72 py-5 rounded-full hover:bg-[#128C7E] transition-all duration-500 shadow-xl">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span class="uppercase text-xs font-medium tracking-[0.2em]">Whatsapp to Book</span>
+                </a>
+                <!-- Secondary Call CTA -->
+                <a href="tel:+919004481598" class="group flex items-center justify-center gap-4 border border-ivory/30 text-ivory w-full md:w-72 py-5 rounded-full hover:border-gold hover:text-gold transition-all duration-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <span class="uppercase text-xs font-medium tracking-[0.2em]">Call Us</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Hint -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+            <div class="w-px h-16 bg-gradient-to-b from-gold/60 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section id="stats-section" class="bg-forest-900 border-y border-white/5 py-6 px-6 relative z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-row flex-nowrap justify-between items-center gap-4 overflow-x-auto no-scrollbar">
+                <!-- Item 1: Acres -->
+                <div class="flex-1 min-w-[140px] text-center px-4 md:border-r border-white/10 group">
+                    <div class="font-serif text-2xl md:text-4xl text-gold transition-transform duration-500 group-hover:scale-110">
+                        <span class="stat-number" data-target="1.5">0</span>
+                    </div>
+                    <div class="text-[9px] uppercase tracking-[0.15em] text-ivory/60 group-hover:text-gold transition-colors">Acres</div>
+                    <div class="text-[7px] uppercase tracking-[0.1em] text-ivory/30 mt-0.5 whitespace-nowrap">Private grounds</div>
+                </div>
+                <!-- Item 2: Guests -->
+                <div class="flex-1 min-w-[140px] text-center px-4 md:border-r border-white/10 group">
+                    <div class="font-serif text-2xl md:text-4xl text-gold transition-transform duration-500 group-hover:scale-110">
+                        <span class="stat-number" data-target="12">0</span>
+                    </div>
+                    <div class="text-[9px] uppercase tracking-[0.15em] text-ivory/60 group-hover:text-gold transition-colors">Guests</div>
+                    <div class="text-[7px] uppercase tracking-[0.1em] text-ivory/30 mt-0.5 whitespace-nowrap">Maximum capacity</div>
+                </div>
+                <!-- Item 3: Bedrooms -->
+                <div class="flex-1 min-w-[140px] text-center px-4 md:border-r border-white/10 group">
+                    <div class="font-serif text-2xl md:text-4xl text-gold transition-transform duration-500 group-hover:scale-110">
+                        <span class="stat-number" data-target="2">0</span>
+                    </div>
+                    <div class="text-[9px] uppercase tracking-[0.15em] text-ivory/60 group-hover:text-gold transition-colors">Bedrooms</div>
+                    <div class="text-[7px] uppercase tracking-[0.1em] text-ivory/30 mt-0.5 whitespace-nowrap">2,500 sq ft villa</div>
+                </div>
+                <!-- Item 4: Timing -->
+                <div class="flex-1 min-w-[140px] text-center px-4 md:border-r border-white/10 group">
+                    <div class="font-serif text-2xl md:text-4xl text-gold transition-transform duration-500 group-hover:scale-110">
+                        <span class="stat-number" data-target="2">0</span>h
+                    </div>
+                    <div class="text-[9px] uppercase tracking-[0.15em] text-ivory/60 group-hover:text-gold transition-colors">From Mumbai</div>
+                    <div class="text-[7px] uppercase tracking-[0.1em] text-ivory/30 mt-0.5 whitespace-nowrap">1.5h from Pune</div>
+                </div>
+                <!-- Item 5: Peace -->
+                <div class="flex-1 min-w-[140px] text-center px-4 group">
+                    <div class="font-serif text-2xl md:text-4xl text-gold transition-transform duration-500 group-hover:scale-110">∞</div>
+                    <div class="text-[9px] uppercase tracking-[0.15em] text-ivory/60 group-hover:text-gold transition-colors">Peace</div>
+                    <div class="text-[7px] uppercase tracking-[0.1em] text-ivory/30 mt-0.5 whitespace-nowrap">Guaranteed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 md:py-20 px-6 md:px-12 overflow-hidden bg-cream">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-32 items-center">
+            <div class="relative order-2 md:order-1">
+                <div class="image-reveal-wrapper rounded-sm shadow-2xl aspect-square">
+                    <div class="image-reveal-overlay"></div>
+                    <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1373840206509690159/original/26681fbf-9cb5-4017-a4ba-8e2ff4599f90.jpeg"
+                         class="parallax-img w-full h-full object-cover scale-110" alt="Villa Exterior">
+                </div>
+                <!-- Floating Decorative Card -->
+                <div class="absolute -bottom-10 -right-6 md:-right-12 bg-forest-900 p-8 md:p-12 max-w-[300px] shadow-2xl hidden sm:block reveal-up">
+                    <p class="font-serif text-xl md:text-2xl text-gold italic leading-snug">"The city disappears the moment you pass through our gates."</p>
+                    <div class="w-12 h-px bg-gold/40 mt-6"></div>
+                </div>
+            </div>
+
+            <div class="reveal-right order-1 md:order-2">
+                <span class="text-gold text-[10px] uppercase tracking-[0.5em] mb-4 block">The Farm</span>
+                <h2 class="font-serif text-4xl md:text-7xl text-forest-900 leading-tight mb-8 text-balance">A Place Called <br> <span class="text-gold">Shalom</span></h2>
+                <div class="space-y-6 text-forest-900/70 text-base md:text-lg font-light leading-relaxed">
+                    <p>Shalom means peace — and the name was chosen deliberately. Nestled on 1.5 lush acres in Kharavandi, Karjat, our private farmstay sits where the Sahyadri hills meet the Ulhas river valley, offering a rare combination of total privacy and extraordinary natural beauty. The 2,500 sq ft villa is yours entirely — no shared spaces, no other guests, no hotel corridors.</p>
+                    <p>Step outside to a private pool with the Western Ghats as your permanent backdrop. Spend evenings around a bonfire beneath genuinely dark skies. Wake up to birdsong and mountain mist. "The city disappears the moment you pass through our gates." Our resident caretaker — always present, never intrusive — ensures your weekend is seamless: fresh home-cooked meals, prepared amenities, and a warm welcome that turns first-time guests into people who return every season.</p>
+                </div>
+                <div class="mt-12">
+                    <a href="#amenities" class="group flex items-center gap-4 text-forest-900">
+                        <span class="uppercase text-[10px] font-semibold tracking-[0.3em]">Discover Amenities</span>
+                        <div class="w-12 h-px bg-gold group-hover:w-20 transition-all duration-500"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Grid -->
+    <section id="amenities" class="py-24 bg-forest-900 text-ivory px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+                <div class="reveal-up">
+                    <span class="text-gold text-[10px] uppercase tracking-[0.5em] mb-4 block">Bespoke Comfort</span>
+                    <h2 class="font-serif text-4xl md:text-7xl leading-none">Thoughtfully <br> <span class="italic">Arranged</span></h2>
+                </div>
+                <p class="max-w-sm text-ivory/50 font-light text-sm md:text-base leading-relaxed reveal-up">We've balanced rustic charm with modern necessities to ensure your retreat is as comfortable as it is authentic.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
+                <!-- Amenity Item -->
+                <div class="group p-10 bg-forest-900 hover:bg-forest-800 transition-colors duration-500 reveal-up">
+                    <div class="text-gold text-4xl mb-8 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-500">⛰️</div>
+                    <h3 class="font-serif text-2xl mb-4 text-balance">Mountain Views & River Frontage</h3>
+                    <p class="text-sm text-ivory/40 leading-relaxed font-light">Unobstructed Sahyadri views from every window, the garden and pool.</p>
+                </div>
+                <div class="group p-10 bg-forest-900 hover:bg-forest-800 transition-colors duration-500 reveal-up">
+                    <div class="text-gold text-4xl mb-8 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-500">🍽️</div>
+                    <h3 class="font-serif text-2xl mb-4 text-balance">Home-Style Kitchen</h3>
+                    <p class="text-sm text-ivory/40 leading-relaxed font-light">Farm-to-table meals prepared by our resident chef, specializing in local flavors and home-style comfort.</p>
+                </div>
+                <div class="group p-10 bg-forest-900 hover:bg-forest-800 transition-colors duration-500 reveal-up">
+                    <div class="text-gold text-4xl mb-8 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-500">🔥</div>
+                    <h3 class="font-serif text-2xl mb-4 text-balance">Starry Bonfires</h3>
+                    <p class="text-sm text-ivory/40 leading-relaxed font-light">Dedicated outdoor pit for evening gatherings. We provide the wood; the sky provides the magic.</p>
+                </div>
+                <div class="group p-10 bg-forest-900 hover:bg-forest-800 transition-colors duration-500 reveal-up">
+                    <div class="text-gold text-4xl mb-8 group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-500">🐾</div>
+                    <h3 class="font-serif text-2xl mb-4 text-balance">Pet Sanctuary</h3>
+                    <p class="text-sm text-ivory/40 leading-relaxed font-light">Your four-legged companions are family here. Wide open spaces for them to roam and explore safely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 md:py-40 bg-white">
+        <div class="max-w-[1600px] mx-auto px-6">
+            <div class="text-center mb-20 reveal-up">
+                <span class="text-gold text-[10px] uppercase tracking-[0.5em] mb-4 block">Visual Stories</span>
+                <h2 class="font-serif text-4xl md:text-7xl text-forest-900">Life at Shalom</h2>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 md:gap-6">
+                <div class="col-span-12 md:col-span-8 overflow-hidden rounded-sm reveal-up">
+                    <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1373840206509690159/original/2287254f-3793-43e6-a666-2ccce21b456e.jpeg"
+                         class="w-full h-[400px] md:h-[600px] object-cover hover:scale-105 transition-transform duration-1000" alt="Gallery 1">
+                </div>
+                <div class="col-span-6 md:col-span-4 overflow-hidden rounded-sm reveal-up">
+                    <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1373840206509690159/original/55d070bd-b172-457f-a94b-bc5decefa8ad.png"
+                         class="w-full h-[400px] md:h-[600px] object-cover hover:scale-105 transition-transform duration-1000" alt="Gallery 2">
+                </div>
+                <div class="col-span-6 md:col-span-4 overflow-hidden rounded-sm reveal-up">
+                    <img src="https://a0.muscache.com/im/pictures/miso/Hosting-1373840206509690159/original/38182ae9-e97e-47bc-9b12-eee80c87f7ed.jpeg"
+                         class="w-full h-[300px] md:h-[500px] object-cover hover:scale-105 transition-transform duration-1000" alt="Gallery 3">
+                </div>
+                <div class="col-span-12 md:col-span-8 overflow-hidden rounded-sm reveal-up">
+                    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1373840206509690159/original/443465eb-d745-45f7-b463-895c6153b842.png"
+                         class="w-full h-[300px] md:h-[500px] object-cover hover:scale-105 transition-transform duration-1000" alt="Gallery 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Directions -->
+    <section id="location" class="py-24 md:py-40 px-6 md:px-12 bg-ivory">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-start">
+            <div class="reveal-left">
+                <span class="text-gold text-[10px] uppercase tracking-[0.5em] mb-4 block">The Journey</span>
+                <h2 class="font-serif text-4xl md:text-7xl text-forest-900 leading-tight mb-12">Getting <br> <span class="text-gold">There</span></h2>
+
+                <div class="space-y-12">
+                    <div class="flex gap-8 group">
+                        <div class="text-gold font-serif text-3xl">01</div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-semibold mb-2 group-hover:text-gold transition-colors">From Mumbai</h4>
+                            <p class="text-forest-900/60 font-light text-sm leading-relaxed">2 hours via Mumbai-Pune Expressway. A smooth drive through the Karjat valley leading straight to our gates.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 group">
+                        <div class="text-gold font-serif text-3xl">02</div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-semibold mb-2 group-hover:text-gold transition-colors">From Pune</h4>
+                            <p class="text-forest-900/60 font-light text-sm leading-relaxed">1.5 hours through the scenic Tamhini-adjacent routes or Expressway. Perfect for a quick weekend getaway.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 group">
+                        <div class="text-gold font-serif text-3xl">03</div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-semibold mb-2 group-hover:text-gold transition-colors">By Rail</h4>
+                            <p class="text-forest-900/60 font-light text-sm leading-relaxed">Karjat Junction is just 12km away. We can help you with pickups from the station on request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative reveal-right h-full">
+                <div class="sticky top-40 bg-white p-4 rounded-sm shadow-2xl">
+                    <div class="w-full h-[500px] bg-forest-800/10 overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700 cursor-crosshair">
+                         <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.496525381832!2d73.3150!3d18.9100!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7f96b27072481%3A0x10344d15664188b0!2sShalom%20Farm!5e0!3m2!1sen!2sin!4v1715767200000!5m2!1sen!2sin"
+                            class="absolute inset-0 w-full h-full border-0"
+                            allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="pt-8 px-4 pb-4">
+                        <div class="text-[10px] uppercase tracking-[0.3em] text-gold mb-2">Location Pin</div>
+                        <p class="text-sm font-light text-forest-900/70">Shalom Farm, Kharavandi, Karjat, Maharashtra — 410201</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="book" class="py-32 md:py-56 bg-forest-900 text-center px-6 relative overflow-hidden">
+        <!-- Botanical SVGs -->
+        <div class="absolute left-0 bottom-0 w-64 opacity-5 pointer-events-none rotate-180">
+            <svg viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M150 480 C150 480 80 380 60 280 C40 180 100 100 150 20" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto reveal-up">
+            <h2 class="font-serif text-[39px] md:text-[104px] text-ivory leading-tight mb-12">Begin Your <br> <span class="italic text-gold">Shalom Story</span></h2>
+            <p class="text-ivory/50 text-[11px] md:text-[14.5px] md:whitespace-nowrap uppercase tracking-[0.4em] mb-16">No Platform Fees • Personal Service • Guaranteed Peace</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="https://wa.me/919004481598" class="w-full sm:w-72 bg-whatsapp text-white py-6 rounded-full flex items-center justify-center gap-4 hover:bg-[#128C7E] transition-all transform hover:-translate-y-1 shadow-xl">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span class="font-medium uppercase tracking-widest text-sm">Whatsapp to Book</span>
+                </a>
+                <a href="tel:+919004481598" class="w-full sm:w-72 border border-gold/40 text-ivory py-6 rounded-full flex items-center justify-center gap-4 hover:bg-gold/10 transition-all transform hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <span class="font-medium uppercase tracking-widest text-sm">Call Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-forest-900 pt-20 pb-12 px-6 border-t border-white/5 text-ivory">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+            <div>
+                <div class="font-serif text-3xl mb-4">Shalom Farm, Karjat</div>
+                <div class="text-[10px] uppercase tracking-[0.3em] text-gold/60 max-w-[200px]">The Ultimate Private Riverside Sanctuary in Karjat</div>
+            </div>
+
+            <div class="flex wrap gap-12 text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+                <div class="flex flex-col gap-4">
+                    <span class="text-ivory">Sitemap</span>
+                    <a href="#about" class="hover:text-gold transition-colors">The Farm</a>
+                    <a href="#amenities" class="hover:text-gold transition-colors">Amenities</a>
+                    <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <span class="text-ivory">Social</span>
+                    <a href="#" class="hover:text-gold transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-gold transition-colors">Facebook</a>
+                    <a href="#" class="hover:text-gold transition-colors">Airbnb</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-[9px] uppercase tracking-widest text-white/20">© 2025 Shalom Farm. Crafted for Peace.</div>
+            <div class="text-[9px] uppercase tracking-widest text-white/20">Privacy Policy • Terms of Service</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- SMOOTH SCROLL (LENIS) ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // --- GSAP ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Progress Bar
+        gsap.to('#progress', {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: { scrub: 0.3 }
+        });
+
+        // Navbar Scroll Effect
+        ScrollTrigger.create({
+            start: 'top -80',
+            onEnter: () => {
+                gsap.to('#navbar', {
+                    backgroundColor: 'rgba(14, 23, 16, 0.95)',
+                    paddingTop: '20px',
+                    paddingBottom: '20px',
+                    boxShadow: '0 10px 30px rgba(0,0,0,0.3)',
+                    backdropFilter: 'blur(10px)',
+                    duration: 0.4
+                });
+            },
+            onLeaveBack: () => {
+                gsap.to('#navbar', {
+                    backgroundColor: 'transparent',
+                    paddingTop: '32px',
+                    paddingBottom: '32px',
+                    boxShadow: 'none',
+                    backdropFilter: 'blur(0px)',
+                    duration: 0.4
+                });
+            }
+        });
+
+        // Hero Entrance
+        const heroTl = gsap.timeline();
+        heroTl.to('#hero-bg', { scale: 1, opacity: 0.4, duration: 3, ease: 'power2.out' })
+              .to('#hero-eyebrow', { opacity: 1, y: 0, duration: 1 }, '-=2.5')
+              .to('#hero-title', { opacity: 1, y: 0, duration: 1.2 }, '-=2.2')
+              .to('#hero-desc', { opacity: 1, y: 0, duration: 1 }, '-=1.8')
+              .to('#hero-ctas', { opacity: 1, y: 0, duration: 1 }, '-=1.5');
+
+        // Reveal Animations (Generic)
+        const reveals = document.querySelectorAll('.reveal-up');
+        reveals.forEach((el) => {
+            gsap.fromTo(el,
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                }
+            );
+        });
+
+        // Stats Count Animation
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const targetValue = parseFloat(stat.getAttribute('data-target'));
+            gsap.to(stat, {
+                innerText: targetValue,
+                duration: 2,
+                snap: { innerText: targetValue % 1 === 0 ? 1 : 0.1 },
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: '#stats-section',
+                    start: "top 85%",
+                }
+            });
+        });
+
+        // Image reveal with overlay
+        const imgWrappers = document.querySelectorAll('.image-reveal-wrapper');
+        imgWrappers.forEach(wrapper => {
+            const overlay = wrapper.querySelector('.image-reveal-overlay');
+            const img = wrapper.querySelector('img');
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: wrapper,
+                    start: 'top 75%'
+                }
+            });
+
+            tl.to(overlay, { height: 0, duration: 1.5, ease: 'expo.inOut' })
+              .from(img, { scale: 1.3, duration: 2, ease: 'expo.out' }, '-=1.5');
+        });
+
+        // Parallax Images
+        gsap.utils.toArray('.parallax-img').forEach(img => {
+            gsap.to(img, {
+                yPercent: -15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img,
+                    scrub: true
+                }
+            });
+        });
+
+        // Section Sides
+        gsap.from('.reveal-left', {
+            x: -100, opacity: 0, duration: 1.5, ease: 'power3.out',
+            scrollTrigger: { trigger: '.reveal-left', start: 'top 80%' }
+        });
+        gsap.from('.reveal-right', {
+            x: 100, opacity: 0, duration: 1.5, ease: 'power3.out',
+            scrollTrigger: { trigger: '.reveal-right', start: 'top 80%' }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if(menuOpen) {
+                gsap.to(mobileMenu, { x: 0, duration: 0.8, ease: 'power4.inOut' });
+                gsap.to(menuBtn.children[0], { rotate: 45, y: 5, backgroundColor: '#A67C45', duration: 0.4 });
+                gsap.to(menuBtn.children[1], { rotate: -45, y: -2, backgroundColor: '#A67C45', duration: 0.4 });
+            } else {
+                gsap.to(mobileMenu, { x: '100%', duration: 0.8, ease: 'power4.inOut' });
+                gsap.to(menuBtn.children[0], { rotate: 0, y: 0, backgroundColor: '#F4EDE2', duration: 0.4 });
+                gsap.to(menuBtn.children[1], { rotate: 0, y: 0, backgroundColor: '#F4EDE2', duration: 0.4 });
+            }
+        });
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                gsap.to(mobileMenu, { x: '100%', duration: 0.8, ease: 'power4.inOut' });
+                gsap.to(menuBtn.children[0], { rotate: 0, y: 0, backgroundColor: '#F4EDE2', duration: 0.4 });
+                gsap.to(menuBtn.children[1], { rotate: 0, y: 0, backgroundColor: '#F4EDE2', duration: 0.4 });
+            });
+        });
+
+    </script>
+</body>
+</html>
